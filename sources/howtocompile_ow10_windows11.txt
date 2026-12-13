@@ -13,6 +13,7 @@ Open powersheell (run as admin)
 
 Compile from original source:
 Download setup_openwave_v1p0.ps1 and place it in the compilation folder
+Download the desktop icon image ow_tr2.ico and put it into the same folder.
 Open powersheell (run as admin)
 go to teh compile folder with 
   E:
