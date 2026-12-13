@@ -1,0 +1,78 @@
+OpenWave GUI v1.0 compilation guide
+Copyright (c) 2026 Istvan Nagy. Licensed under MIT.
+The *.ps1 file has to be run in wondows-11 PowerShell. 
+It will generate RUST language source code and other files.
+Then we will compile those files in PowerShell to generate a Windows EXE file.
+
+Install compilation tools:
+Open powersheell (run as admin)
+# 1. Install Visual Studio C++ Build Tools (choose "Desktop development with C++") by command:
+  winget install Microsoft.VisualStudio.2022.BuildTools --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+# 2. Install Rust by command:
+  winget install Rustlang.Rustup
+
+Compile from original source:
+Download setup_openwave_v1p0.ps1 and place it in the compilation folder
+Open powersheell (run as admin)
+go to teh compile folder with 
+  E:
+  cd E:\projects\OpenWave\build  <-- type actual folder path with backslash
+run command to generate rust source code:: 
+  powershell -ExecutionPolicy Bypass -File .\setup_openwave_v1p0.ps1
+run command to compile to exe:
+  cd openwave
+  cargo build --release
+
+How to compile with a patch:
+the google AI patch code to be copied to clipboard.
+Open powersheell
+  E:
+  cd E:\projects\OpenWave\build 
+  paste, enter.
+
+How to modify the program:
+a) either edit the .ps1 file (manually or with AI), then compile as described above.
+b) or run the powershell command to generate rust code source files from the .ps1,
+  and the endit the rust files and the compile with just "cargo build --release”.
+
+
+
+Run the freshly compiled OpenWave GUI:
+download and install Altera or Xilinx IDE with its drivers.
+download the URJTAG binaries or source (and compile) from:
+  https://urjtag.sourceforge.io/
+  Copy the urjtag binary package 0.10 into a new subfolder and name it "urjtag"
+download Altera FTDI drivers from:
+  https://ftdichip.com/drivers/d2xx-drivers/
+  universal, 32bit x86 version.
+  CDM-v2.12.36.20-Universal-Driver-for-x86-WHQL-Certified
+  copy the FTD2XX.dll into the urjtag folder
+download xilinx FTDI drivers from: 
+  https://sourceforge.net/projects/libusb-win32/files/libusb-win32-releases/1.2.7.3/
+    libusb-win32-bin-1.2.7.3.zip
+      install \libusb-win32-bin-1.2.7.3\bin\amd64\install-filter-win.exe
+         before running it, load up Xilinx Vivado, detect dongle and then close. Vivado>Flow>OpenHWM>OpenTarget>AutoConnect 
+         install filter, int eh lsit select the xilinx device, but only if its PID=0008.
+      copy \libusb-win32-bin-1.2.7.3\bin\x86\libusb0-x86.dll to urjtag folder and rename to libusb0-x86.dll
+      copy the \libusb-win32-bin-1.2.7.3\bin\amd64\libusb0.sys to C:\windows\System32\drivers\
+copy the compiled openwave.exe into the main folder from:
+  E:\projects\OpenWave\build\openwave\target\release
+copy any new project BSDL files into a subfoldder (create new folder, name it "bsdl")
+make a shortcut to the exe from windows desktop.
+doubleclick the shortcut.
+
+folder structure:
+main
+ |--openwave.exe
+ |--bsdl
+ |--urjtag
+     |--jtag.exe
+     |--inpout32.dll
+     |--FTD2XX.dll
+     |--libusb0.dll
+     |--data
+     |--doc
+
+
+
+
