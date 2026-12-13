@@ -95,9 +95,9 @@ Step by step usage:
 3. Put out board/chip BSDL files into the /bsdl sub folder.
    For FPGAs we need to use a post config BSDL file containing pin names. 
    Xilinx, Microchip, Lattice generate this from their FPGA compiler GUI.
-   In case of Altera, we can only get a generic BSDL from the vendor's website, but OpenWave
-   has a button to generate a post-config BSDL, "BSDLtool". It needs the PIN file from
-   the Altera Quartus compiler tool's project folder.
+   If we only have a generic BSDL file from the tool (like with Altera) or from the vendor website,
+   then we can generate a post-config BSDL using the BSDLtool button in OW. It will need a PIN file
+   generated from the vendor development tool about our FPGA code project.
 4. In case of Xilinx, load up Vivado and detect chain (Vivado>Flow>OpenHWM>OpenTarget>AutoConnect)
    to allow the dongle to be loaded with proper firmware, then close Vivado. (open>detect>close)
    Altera and Olimex dongles don’t require this step.
