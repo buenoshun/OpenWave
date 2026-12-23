@@ -68,8 +68,8 @@ We need to install both the vendor IDE with drivers, and the open source drivers
 It is easier and cheaper to use the Altera knock off dongles. The Xilinx dongle must be initialized
 by the Xilinx Vivado every time before we use it in OpenWave, while the Altera dongle doesn't need it.
 Note that all of these dongles have 3.3V VIO, and most motherboard glue logic FPGAs/CPLDs are also
-3.3V. but if we use a chip that is different (1.8V or 1.1V) then we need some kind of a level 
-translator adapter.
+3.3V. but if we use a chip that is different (1.8V or 1.1V) then we might need some kind of a level 
+translator adapter. Altera adapters pick up board IO voltage from the VCC pin between 1.5V...3.3V, with their internal level translator circuits.
 
 Altera 
 "USB-blaster" (knock-off Chinese USB Blaster, Original Altera USB Blaster, or TerAsic Blaster)
